@@ -35,7 +35,7 @@ def test_peak_regression(adata, genome):
         filters=5,
     )
     optimizer = keras.optimizers.Adam(learning_rate=1e-3)
-    loss = crested.tl.losses.CosineMSELogLoss(max_weight=1.5)
+    loss = crested.tl.losses.CosineMSELogLoss(max_weight=1.5, multiplier=1)
     metrics = [
         keras.metrics.MeanSquaredError(),
     ]
@@ -55,6 +55,7 @@ def test_peak_regression(adata, genome):
         model_path,
         compile=True,
     )
+    assert trainer.model.loss.multiplier == 1
 
     test_metrics = trainer.test(return_metrics=True)
     assert isinstance(test_metrics, dict)

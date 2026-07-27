@@ -98,7 +98,12 @@ class CosineMSELogLoss(keras.losses.Loss):
     def get_config(self):
         """Return the configuration of the loss function."""
         config = super().get_config()
-        config.update({"max_weight": self.max_weight})
+        config.update(
+            {
+                "max_weight": self.max_weight,
+                "multiplier": self.multiplier,
+            }
+        )
         return config
 
     @classmethod
