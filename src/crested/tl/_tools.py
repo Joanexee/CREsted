@@ -16,6 +16,7 @@ from tqdm import tqdm
 
 from crested._genome import Genome
 from crested.tl import TaskConfig
+from crested.tl._callbacks import TorchGarbageCollector
 from crested.tl._explainer import (
     integrated_grad,
     mutagenesis,
@@ -160,6 +161,10 @@ def predict(
     """
     input = _transform_input(input, genome)
     dataset = PredictPyDataset(input, batch_size)
+    if os.environ["KERAS_BACKEND"] == "torch":
+        callbacks = list(kwargs.pop("callbacks", []) or [])
+        callbacks.append(TorchGarbageCollector())
+        kwargs["callbacks"] = callbacks
 
     if isinstance(model, list):
         if not all(isinstance(m, keras.Model) for m in model):

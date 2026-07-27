@@ -11,6 +11,7 @@ import keras
 from loguru import logger
 
 from crested.tl import TaskConfig
+from crested.tl._callbacks import TorchGarbageCollector
 from crested.tl.data import AnnDataModule
 from crested.utils._logging import log_and_raise
 
@@ -293,6 +294,8 @@ class Crested:
         )
         if logger_callbacks:
             callbacks.extend(logger_callbacks)
+        if os.environ["KERAS_BACKEND"] == "torch":
+            callbacks.append(TorchGarbageCollector())
 
         if mixed_precision:
             logger.warning(
